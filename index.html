@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="Citation Forge — clean, ad-free, offline academic citation generator for APA 7, MLA 9, Chicago 17, IEEE, BibTeX, and RIS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Citation Forge">
+  <meta property="og:description" content="Clean, ad-free, offline academic citation generator for APA 7, MLA 9, Chicago 17, IEEE, BibTeX, and RIS.">
+  <meta property="og:url" content="https://peterkuo.github.io/citation-forge/">
+  <title>Citation Forge</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./formatter.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong id="appTitle">Citation Forge</strong>
+        <span class="meta-line" dir="ltr"><small id="version">v001 · Beta</small> · <small class="author-tag">by TaiOne</small></span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="View">
+      <button id="tabEditor" type="button" role="tab" aria-selected="true" aria-controls="editorPane" data-ui="tabEditor">Edit</button>
+      <button id="tabList" type="button" role="tab" aria-selected="false" aria-controls="listPane"><span data-ui="tabList">List</span> <span id="tabListCount" class="count-pill">0</span></button>
+    </nav>
+
+    <main class="workspace">
+      <section id="editorPane" class="pane editor-pane" aria-labelledby="editorHeading">
+        <div class="pane-head">
+          <h1 id="editorHeading" class="pane-title" data-ui="sourceHeading">Source details</h1>
+          <span id="editingBadge" class="editing-badge" hidden data-ui="editingBadge">Editing</span>
+        </div>
+
+        <div class="type-row" role="radiogroup" aria-label="Source type">
+          <button id="typeArticle" type="button" class="type-btn" data-source-type="article" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span data-ui="typeArticle">Journal</span>
+          </button>
+          <button id="typeBook" type="button" class="type-btn" data-source-type="book" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-ui="typeBook">Book</span>
+          </button>
+          <button id="typeWebpage" type="button" class="type-btn" data-source-type="webpage" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
+            <span data-ui="typeWebpage">Web</span>
+          </button>
+          <button id="typeInproceedings" type="button" class="type-btn" data-source-type="inproceedings" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M5 10.5V16c0 2 3.1 3.5 7 3.5s7-1.5 7-3.5v-5.5"/></svg>
+            <span data-ui="typeInproceedings">Conference</span>
+          </button>
+        </div>
+
+        <form id="sourceForm" novalidate autocomplete="off">
+          <div class="field">
+            <label for="fAuthors"><span data-ui="labelAuthors">Authors</span> <span class="hint" data-ui="hintAuthors">One per line or “;”. Wrap organizations in {braces}.</span></label>
+            <textarea id="fAuthors" rows="2" placeholder="Smith, Jane&#10;Lee, David" data-ui-placeholder="phAuthors"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="fTitle" data-ui="labelTitle">Title</label>
+            <input id="fTitle" type="text" placeholder="Attention Is All You Need" data-ui-placeholder="phTitle">
+          </div>
+
+          <div class="field-grid two">
+            <div class="field">
+              <label for="fYear" data-ui="labelYear">Year</label>
+              <input id="fYear" type="text" inputmode="numeric" placeholder="2024" maxlength="12" data-ui-placeholder="phYear">
+            </div>
+            <div class="field" data-for="article">
+              <label for="fJournal" data-ui="labelJournal">Journal</label>
+              <input id="fJournal" type="text" placeholder="Nature" data-ui-placeholder="phJournal">
+            </div>
+            <div class="field" data-for="book" hidden>
+              <label for="fPublisher" data-ui="labelPublisher">Publisher</label>
+              <input id="fPublisher" type="text" placeholder="MIT Press" data-ui-placeholder="phPublisher">
+            </div>
+            <div class="field" data-for="webpage" hidden>
+              <label for="fSiteName" data-ui="labelSiteName">Website name</label>
+              <input id="fSiteName" type="text" placeholder="MDN Web Docs" data-ui-placeholder="phSiteName">
+            </div>
+            <div class="field" data-for="inproceedings" hidden>
+              <label for="fBooktitle" data-ui="labelBooktitle">Conference / Proceedings</label>
+              <input id="fBooktitle" type="text" placeholder="NeurIPS" data-ui-placeholder="phBooktitle">
+            </div>
+          </div>
+
+          <div class="field-grid three" data-for="article">
+            <div class="field">
+              <label for="fVolume" data-ui="labelVolume">Volume</label>
+              <input id="fVolume" type="text" placeholder="59">
+            </div>
+            <div class="field">
+              <label for="fIssue" data-ui="labelIssue">Issue</label>
+              <input id="fIssue" type="text" placeholder="236">
+            </div>
+            <div class="field">
+              <label for="fPages" data-ui="labelPages">Pages</label>
+              <input id="fPages" type="text" placeholder="433–460">
+            </div>
+          </div>
+
+          <div class="field-grid three" data-for="book" hidden>
+            <div class="field">
+              <label for="fEdition" data-ui="labelEdition">Edition</label>
+              <input id="fEdition" type="text" placeholder="4th">
+            </div>
+            <div class="field">
+              <label for="fCity" data-ui="labelCity">City</label>
+              <input id="fCity" type="text" placeholder="Cambridge, MA">
+            </div>
+            <div class="field">
+              <label for="fIsbn" data-ui="labelIsbn">ISBN</label>
+              <input id="fIsbn" type="text" placeholder="978-0-262-04630-5">
+            </div>
+          </div>
+
+          <div class="field-grid two" data-for="webpage" hidden>
+            <div class="field">
+              <label for="fDate" data-ui="labelDate">Published date</label>
+              <input id="fDate" type="date">
+            </div>
+            <div class="field">
+              <label for="fAccessDate" class="label-inline">
+                <span data-ui="labelAccessDate">Access date</span>
+                <button id="todayBtn" type="button" class="text-link-btn" data-ui="todayBtn">Today</button>
+              </label>
+              <input id="fAccessDate" type="date">
+            </div>
+          </div>
+
+          <div class="field-grid three" data-for="inproceedings" hidden>
+            <div class="field">
+              <label for="fLocation" data-ui="labelLocation">Location</label>
+              <input id="fLocation" type="text" placeholder="Long Beach, CA">
+            </div>
+            <div class="field">
+              <label for="fConfPages" data-ui="labelPages">Pages</label>
+              <input id="fConfPages" type="text" placeholder="5998–6008">
+            </div>
+            <div class="field">
+              <label for="fConfPublisher" data-ui="labelPublisher">Publisher</label>
+              <input id="fConfPublisher" type="text" placeholder="Curran Associates">
+            </div>
+          </div>
+
+          <div class="field-grid two">
+            <div class="field" data-for="article book inproceedings">
+              <label for="fDoi" data-ui="labelDoi">DOI (optional)</label>
+              <input id="fDoi" type="text" placeholder="10.1093/mind/LIX.236.433" spellcheck="false">
+            </div>
+            <div class="field" data-for="article book webpage inproceedings">
+              <label for="fUrl" data-ui="labelUrl">URL (optional)</label>
+              <input id="fUrl" type="url" placeholder="https://example.org/paper" spellcheck="false">
+            </div>
+          </div>
+
+          <div class="field" data-for="book inproceedings" hidden>
+            <label for="fEditors" data-ui="labelEditors">Editors (optional)</label>
+            <input id="fEditors" type="text" placeholder="Brown, Alex; Chen, Mei">
+          </div>
+
+          <div class="form-actions">
+            <button id="saveEntry" type="submit" class="btn primary" data-ui="addEntry">Add to bibliography</button>
+            <button id="cancelEdit" type="button" class="btn ghost" hidden data-ui="cancelEdit">Cancel</button>
+            <button id="clearForm" type="button" class="btn ghost" data-ui="clearForm">Clear fields</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="listPane" class="pane output-pane" aria-label="Citation preview and bibliography">
+        <div class="card preview-card">
+          <div class="preview-top">
+            <div class="style-pills" role="radiogroup" aria-label="Citation style">
+              <button type="button" class="pill" data-style="apa" aria-pressed="true">APA 7</button>
+              <button type="button" class="pill" data-style="mla" aria-pressed="false">MLA 9</button>
+              <button type="button" class="pill" data-style="chicago" aria-pressed="false">Chicago 17</button>
+              <button type="button" class="pill" data-style="ieee" aria-pressed="false">IEEE</button>
+              <button type="button" class="pill" data-style="bibtex" aria-pressed="false">BibTeX</button>
+            </div>
+          </div>
+
+          <div class="preview-label-row">
+            <span class="micro-label" data-ui="livePreview">Live preview</span>
+            <span id="previewModeNote" class="micro-note" data-ui="richNote">Italics preserved on copy</span>
+          </div>
+
+          <div id="previewBox" class="citation-box" aria-live="polite"></div>
+
+          <div class="intext-row" id="intextRow">
+            <span class="micro-label" data-ui="inTextLabel">In-text</span>
+            <code id="intextPreview" class="intext-code"></code>
+            <button id="copyIntext" type="button" class="btn small ghost" data-ui="copy">Copy</button>
+          </div>
+
+          <div class="preview-actions">
+            <button id="copyPreview" type="button" class="btn primary" data-ui="copyCitation">Copy citation</button>
+            <button id="copyPreviewPlain" type="button" class="btn ghost" data-ui="copyPlain">Plain text</button>
+          </div>
+        </div>
+
+        <div class="card bib-card">
+          <div class="bib-head">
+            <div class="bib-title-wrap">
+              <h2 data-ui="bibHeading">Bibliography</h2>
+              <span id="bibCount" class="count-pill">0</span>
+            </div>
+            <div class="bib-controls">
+              <select id="sortMode" aria-label="Sort order">
+                <option value="auto" data-ui="sortAuto">Style default</option>
+                <option value="alpha" data-ui="sortAlpha">A–Z</option>
+                <option value="added" data-ui="sortAdded">Added order</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="export-bar">
+            <button id="copyAll" type="button" class="btn small primary" data-ui="copyAll">Copy all</button>
+            <button id="exportBib" type="button" class="btn small" dir="ltr">.bib</button>
+            <button id="exportRis" type="button" class="btn small" dir="ltr">.ris</button>
+            <button id="exportJson" type="button" class="btn small" data-ui="backupJson">JSON backup</button>
+            <button id="importJsonBtn" type="button" class="btn small" data-ui="importJson">Restore</button>
+            <input id="importJsonFile" type="file" accept=".json,application/json" hidden>
+          </div>
+
+          <ol id="bibList" class="bib-list"></ol>
+          <div id="emptyState" class="empty-state" hidden>
+            <p data-ui="emptyHint">Your bibliography is empty. Add a source or load sample references to test formatting.</p>
+            <button id="loadSamples" type="button" class="btn small" data-ui="loadSamples">Load sample references</button>
+          </div>
+
+          <div class="bib-foot">
+            <button id="pwaTipBtn" type="button" class="text-link-btn" data-ui="pwaTip">Add to Home Screen for offline use</button>
+            <button id="clearAll" type="button" class="text-link-btn danger-link" data-ui="clearAll">Clear all</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="dialog-share">
+      <button id="shareTool" type="button" class="btn small" data-ui="shareTool">Share this tool</button>
+    </div>
+    <p class="dialog-intro" data-ui="appIntro"></p>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="citation-forge.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3 id="installHeading">iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=citation-forge&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-ui="undo">Undo</button>
+  </div>
+</body>
+</html>
